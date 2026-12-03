@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>GSLT | About & Shepherd University</title>
+</head>
+<body>
+    <!-- Top university info bar -->
+    <div class="utility-bar">
+        <div class="utility-brand">
+            <span>SHEPHERD UNIVERSITY</span>
+            <span class="utility-divider">|</span>
+            <span>EST. 1871 • GSLT EST. 1991</span>
+            <span class="utility-divider">|</span>
+            <span>MULTICULTURAL STUDENT AFFAIRS</span>
+        </div>
+        <span>SHEPHERDSTOWN, WEST VIRGINIA</span>
+    </div>
+
+    <!-- Main sticky navigation header -->
+    <header class="main-header">
+        <a href="../index.html" class="brand-container">
+            <div class="brand-crest">SU</div>
+            <div class="brand-text">
+                <h1>Global Student Leadership Team</h1>
+                <span>Shepherd University • Shepherdstown, WV</span>
+            </div>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main Navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="about.html">About & Shepherd</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="events.html">Events & Festivals</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="updates.html">Updates</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="members.html">Member Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Floating quick-action menu on the right -->
+    <aside class="floating-dock" aria-label="Quick Actions">
+        <button class="dock-btn dock-navy" onclick="toggleDrawer()">☰ MENU</button>
+        <button class="dock-btn dock-navy dock-hide-mobile" onclick="toggleDrawer(true)">🔍 SEARCH</button>
+        <a href="events.html" class="dock-btn dock-navy dock-hide-mobile">📅 FESTIVALS</a>
+        <a href="members.html" class="dock-btn dock-light dock-hide-mobile">🔐 PORTAL</a>
+        <a href="https://www.shepherd.edu/multicultural-student-affairs" target="_blank" class="dock-btn dock-light dock-hide-mobile">VISIT SHEPHERD</a>
+    </aside>
+
+    <!-- Slide-out navigation drawer with live search -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="side-drawer" id="side-drawer" aria-hidden="true">
+        <button class="drawer-close" onclick="toggleDrawer()">✕ CLOSE</button>
+        <h3 class="drawer-title">Navigation</h3>
+        <div class="drawer-search-box">
+            <input type="text" id="drawer-search-input" placeholder="Search pages, festivals...">
+        </div>
+        <ul class="drawer-links">
+            <li><a href="../index.html">🏛️ Home</a></li>
+            <li><a href="about.html">🎓 About & Shepherd University</a></li>
+            <li><a href="events.html">🌍 Global Festivals</a></li>
+            <li><a href="events.html#international-calendar">📅 International Calendar</a></li>
+            <li><a href="updates.html">📢 Updates</a></li>
+            <li><a href="members.html">🔐 Member Portal</a></li>
+            <li><a href="https://www.shepherd.edu" target="_blank">🔗 Official Shepherd.edu Website ↗</a></li>
+        </ul>
+    </div>
+
+
+    <main>
+        <div class="section-header slide-up" style="margin-top: 20px;">
+            <span class="section-eyebrow">Our Institution & Organization</span>
+            <h2>About GSLT & Shepherd University</h2>
+            <p>Bridging local Appalachian heritage in West Virginia with global intercultural leadership since 1991.</p>
+        </div>
+
+        <!-- Historic McMurran Hall spotlight -->
+        <section class="spotlight-container slide-up">
+            <div class="portrait-frame">
+                <img src="../images/shepherd_mcmurran.jpg" alt="McMurran Hall at Shepherd University" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Shepherd University</h4>
+                    <span>Founded 1871 • Historic Shepherdstown, WV</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"Situated along the scenic Potomac River in West Virginia's oldest town, Shepherd University is a premier public liberal arts university dedicated to civic engagement, global understanding, and student leadership."</p>
+            </div>
+        </section>
+
+        <!-- Key numbers grid -->
+        <div class="stats-grid slide-up">
+            <div class="stat-box">
+                <span class="stat-number">1871</span>
+                <span class="stat-label">Shepherd University Founded</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">1991</span>
+                <span class="stat-label">GSLT Established on Campus</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">60 Hours</span>
+                <span class="stat-label">Annual Service Per Member</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-number">3 Talks</span>
+                <span class="stat-label">Team & Community Presentations</span>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up">
+            <h3>About Shepherd University</h3>
+            <p>Founded in 1871 and centered around historic landmarks like <strong>McMurran Hall</strong>, <strong>Shepherd University</strong> serves as a vibrant academic and cultural hub in the Eastern Panhandle of West Virginia. Located just over an hour from Washington, D.C. and Baltimore, Shepherd blends small-town architectural charm with global academic perspectives across computer science, environmental studies, nursing, business, and the humanities.</p>
+            <p>Guided by the <strong>Shepherd University Civility Code</strong>, the university fosters an inclusive environment where domestic and international students collaborate across borders, disciplines, and cultures.</p>
+        </div>
+
+        <div class="glass-card slide-up" style="border-left-color: var(--gold);">
+            <h3>Our GSLT Mission</h3>
+            <p>The <strong>Global Student Leadership Team (GSLT)</strong>, formerly the Multicultural Leadership Team, was established in 1991 for the purpose of developing a team of student leaders that strive to engage the campus community through intercultural awareness, advocacy, and action to promote cooperation and collaboration.</p>
+            <p>Members participate in a leadership development program designed to support personal growth, skill building, and community engagement. Members complete <strong>60 hours of community service annually</strong> and deliver <strong>three presentations</strong> (1 team presentation & 2 community presentations) on topics that encourage cooperation, civility, and community.</p>
+        </div>
+
+        <div class="glass-card slide-up" id="join-gslt">
+            <h3>Our Vision & Joining GSLT</h3>
+            <p>The Global Student Leadership Team envisions Shepherd University as an institution of higher education where administrators, faculty, staff, and students cooperate and collaborate to foster a safe, welcoming campus environment, committed to respect and appreciation for all members of the campus community.</p>
+            <p><strong>Applicant Information:</strong> Applicants for the GSLT scholarship and leadership program must be full-time, undergraduate, degree-seeking Shepherd University students who demonstrate leadership qualities and a commitment to community belonging, civility, and mutual respect.</p>
+        </div>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer>
+        <div class="footer-crest">Global Student Leadership Team • Shepherd University</div>
+        <p>301 N King St, Shepherdstown, WV 25443 | Multicultural Student Affairs</p>
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About & Shepherd</a> |
+            <a href="events.html">Events & Festivals</a> |
+            <a href="updates.html">Updates</a> |
+            <a href="members.html">Member Portal</a>
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 16px;">&copy; 2026 Global Student Leadership Team | Shepherd University</p>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>

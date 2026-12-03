@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>GSLT | Member Portal</title>
+</head>
+<body>
+    <!-- Top university info bar -->
+    <div class="utility-bar">
+        <div class="utility-brand">
+            <span>SHEPHERD UNIVERSITY</span>
+            <span class="utility-divider">|</span>
+            <span>EST. 1871 • GSLT EST. 1991</span>
+            <span class="utility-divider">|</span>
+            <span>MULTICULTURAL STUDENT AFFAIRS</span>
+        </div>
+        <span>SHEPHERDSTOWN, WEST VIRGINIA</span>
+    </div>
+
+    <!-- Main sticky navigation header -->
+    <header class="main-header">
+        <a href="../index.html" class="brand-container">
+            <div class="brand-crest">SU</div>
+            <div class="brand-text">
+                <h1>Global Student Leadership Team</h1>
+                <span>Shepherd University • Shepherdstown, WV</span>
+            </div>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main Navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="about.html">About & Shepherd</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="events.html">Events & Festivals</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="updates.html">Updates</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="members.html">Member Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Floating quick-action menu on the right -->
+    <aside class="floating-dock" aria-label="Quick Actions">
+        <button class="dock-btn dock-navy" onclick="toggleDrawer()">☰ MENU</button>
+        <button class="dock-btn dock-navy dock-hide-mobile" onclick="toggleDrawer(true)">🔍 SEARCH</button>
+        <a href="events.html" class="dock-btn dock-navy dock-hide-mobile">📅 FESTIVALS</a>
+        <a href="https://www.shepherd.edu/multicultural-student-affairs" target="_blank" class="dock-btn dock-light dock-hide-mobile">VISIT SHEPHERD</a>
+    </aside>
+
+    <!-- Slide-out navigation drawer with live search -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="side-drawer" id="side-drawer" aria-hidden="true">
+        <button class="drawer-close" onclick="toggleDrawer()">✕ CLOSE</button>
+        <h3 class="drawer-title">Navigation</h3>
+        <div class="drawer-search-box">
+            <input type="text" id="drawer-search-input" placeholder="Search pages, festivals...">
+        </div>
+        <ul class="drawer-links">
+            <li><a href="../index.html">🏛️ Home</a></li>
+            <li><a href="about.html">🎓 About & Shepherd University</a></li>
+            <li><a href="events.html">🌍 Global Festivals</a></li>
+            <li><a href="events.html#international-calendar">📅 International Calendar</a></li>
+            <li><a href="updates.html">📢 Updates</a></li>
+            <li><a href="members.html">🔐 Member Portal</a></li>
+            <li><a href="https://www.shepherd.edu" target="_blank">🔗 Official Shepherd.edu Website ↗</a></li>
+        </ul>
+    </div>
+
+
+    <main>
+        <!-- PIN login screen (shown before unlocking) -->
+        <section id="pin-gate" class="pin-gate-wrapper fade-in">
+            <div class="pin-card">
+                <h2>Member Portal</h2>
+                <p>Enter the member access PIN to view volunteer sign-ups, log service hours, and share event ideas.</p>
+                <form id="pin-form">
+                    <label for="pin-input" style="display:block; text-align:left; font-weight:700; color:var(--navy); margin-bottom:6px;">Member PIN</label>
+                    <input type="password" id="pin-input" class="pin-input" placeholder="Enter PIN" required autocomplete="off">
+                    <button type="submit" class="btn-gold" style="width:100%;">Log In</button>
+                </form>
+                <div id="pin-status" class="status-msg" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- Member dashboard (hidden until PIN matches GSLT2026) -->
+        <section id="member-dashboard" style="display: none;">
+            <div class="portal-topbar">
+                <div>
+                    <span class="section-eyebrow" style="text-align:left;">Members Area</span>
+                    <h2>Member Dashboard</h2>
+                </div>
+                <div class="portal-actions">
+                    <button type="button" class="btn-navy" onclick="resetDemo()">Reset Data</button>
+                    <button type="button" class="btn-gold" style="padding: 10px 20px; font-size: 0.84rem;" onclick="logout()">Log Out</button>
+                </div>
+            </div>
+
+            <!-- 4 dashboard tabs -->
+            <div class="portal-tabs" role="tablist">
+                <button type="button" class="tab-btn active-tab" onclick="openTab('overview-panel', this)">Overview</button>
+                <button type="button" class="tab-btn" onclick="openTab('hours-panel', this)">60-Hour Tracker</button>
+                <button type="button" class="tab-btn" onclick="openTab('shifts-panel', this)">Volunteer Sign-Ups</button>
+                <button type="button" class="tab-btn" onclick="openTab('talks-panel', this)">Presentations & Ideas</button>
+            </div>
+
+            <!-- Live status message for actions -->
+            <div id="portal-notice" class="status-msg ok" aria-live="polite" style="margin-bottom: 12px;"></div>
+
+            <!-- Tab 1: Pinned announcements & 3-presentation checklist -->
+            <div id="overview-panel" class="portal-panel active-panel">
+                <div class="portal-grid-2">
+                    <div class="glass-card">
+                        <h3>Pinned Team Announcements</h3>
+                        <div id="announcements-list"></div>
+                    </div>
+
+                    <div class="glass-card" style="border-left-color: var(--gold);">
+                        <h3>3-Presentation Checklist</h3>
+                        <p style="font-size: 0.94rem; color: var(--text-muted); margin-top: 0;">Track your annual requirement (1 team + 2 community talks):</p>
+                        <div id="checklist-box"></div>
+                        <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 16px 0;">
+                        <h4 style="color: var(--navy); margin: 0 0 8px 0;">Quick Resources</h4>
+                        <p style="font-size: 0.94rem; margin: 4px 0;">• Weekly Meetings: Monday evenings</p>
+                        <p style="font-size: 0.94rem; margin: 4px 0;">• Volunteer Committee: Ram Closet & Ram Pantry coordination</p>
+                        <p style="font-size: 0.94rem; margin: 4px 0;"><a href="https://www.shepherd.edu/multicultural-student-affairs" target="_blank" style="color: var(--navy); font-weight: 700;">Multicultural Student Affairs Office ↗</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: 60-hour tracker, Chart.js chart, and CSV download -->
+            <div id="hours-panel" class="portal-panel">
+                <div class="portal-grid-2">
+                    <div class="glass-card">
+                        <h3>Service Progress (60 Hours Goal)</h3>
+                        <p id="hours-summary" style="font-weight: 700; color: var(--navy); margin-bottom: 6px;">0 / 60 hours completed</p>
+                        <div class="progress-track">
+                            <div id="hours-bar" class="progress-fill"></div>
+                        </div>
+                        <div class="chart-box">
+                            <canvas id="hours-chart" aria-label="Service Hours Progress Chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" style="border-left-color: var(--gold);">
+                        <h3>Log Community Service</h3>
+                        <form id="hours-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="log-event">Activity / Location</label>
+                                    <input type="text" id="log-event" placeholder="Activity name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-category">Category</label>
+                                    <select id="log-category">
+                                        <option value="Ram Closet">Ram Closet</option>
+                                        <option value="Ram Pantry">Ram Pantry</option>
+                                        <option value="Campus Event">Campus Event</option>
+                                        <option value="Community Service">Community Service</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-date">Date</label>
+                                    <input type="date" id="log-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="log-hours">Hours</label>
+                                    <input type="number" id="log-hours" min="0.5" max="24" step="0.5" placeholder="Hours" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-navy">Add Hours</button>
+                            <button type="button" class="btn-gold" style="padding: 10px 18px; font-size: 0.84rem; margin-left: 8px;" onclick="exportCsv()">Download CSV</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3>Logged Service Entries</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="portal-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Activity</th>
+                                    <th>Category</th>
+                                    <th>Hours</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="hours-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Volunteer shift sign-ups -->
+            <div id="shifts-panel" class="portal-panel">
+                <div class="glass-card" style="margin-bottom: 20px;">
+                    <h3>Campus Volunteer Opportunities</h3>
+                    <p style="margin-bottom: 0;">Sign up for open shifts at Ram Closet, Ram Pantry, and upcoming campus events.</p>
+                </div>
+                <div id="shifts-container" class="shift-grid"></div>
+            </div>
+
+            <!-- Tab 4: Presentation scheduler & anonymous/named suggestion box -->
+            <div id="talks-panel" class="portal-panel">
+                <div class="glass-card">
+                    <h3>Presentation Schedule</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="portal-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Member</th>
+                                    <th>Type</th>
+                                    <th>Topic</th>
+                                </tr>
+                            </thead>
+                            <tbody id="talks-table-body"></tbody>
+                        </table>
+                    </div>
+
+                    <h4 style="color: var(--navy); margin: 22px 0 12px 0;">Reserve a Presentation Slot</h4>
+                    <form id="talk-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="talk-member">Member Name</label>
+                                <input type="text" id="talk-member" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="talk-type">Presentation Type</label>
+                                <select id="talk-type">
+                                    <option value="Team Presentation">Team Presentation</option>
+                                    <option value="Community Presentation">Community Presentation</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="talk-date">Date</label>
+                                <input type="date" id="talk-date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="talk-topic">Topic</label>
+                                <input type="text" id="talk-topic" placeholder="Presentation topic" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-navy">Reserve Slot</button>
+                    </form>
+                </div>
+
+                <div class="glass-card" style="border-left-color: var(--gold);">
+                    <h3>Member Suggestion Box</h3>
+                    <p style="margin-top: 0;">Share ideas for cultural events, volunteering, or meetings. You can include your name or submit anonymously.</p>
+                    <form id="idea-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="idea-category">Category</label>
+                                <select id="idea-category">
+                                    <option value="Cultural Event">Cultural Event</option>
+                                    <option value="Volunteer Idea">Volunteer Idea</option>
+                                    <option value="Meeting Topic">Meeting Topic</option>
+                                    <option value="General Feedback">General Feedback</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="idea-name">Your Name (Optional)</label>
+                                <input type="text" id="idea-name" placeholder="Optional">
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 12px;">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="checkbox" id="idea-anon" style="width: auto;">
+                                Submit Anonymously
+                            </label>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 14px;">
+                            <label for="idea-text">Suggestion / Idea</label>
+                            <textarea id="idea-text" rows="3" placeholder="Write your idea here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-navy">Post Suggestion</button>
+                    </form>
+
+                    <div id="ideas-list" class="idea-list"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer>
+        <div class="footer-crest">Global Student Leadership Team • Shepherd University</div>
+        <p>301 N King St, Shepherdstown, WV 25443 | Multicultural Student Affairs</p>
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About & Shepherd</a> |
+            <a href="events.html">Events & Festivals</a> |
+            <a href="updates.html">Updates</a> |
+            <a href="members.html">Member Portal</a>
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 16px;">&copy; 2026 Global Student Leadership Team | Shepherd University</p>
+    </footer>
+
+    <!-- Chart.js library for the 60-hour progress chart -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/members.js"></script>
+</body>
+</html>

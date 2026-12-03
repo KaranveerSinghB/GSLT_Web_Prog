@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>GSLT | Events & Global Festivals</title>
+</head>
+<body>
+    <!-- Top university info bar -->
+    <div class="utility-bar">
+        <div class="utility-brand">
+            <span>SHEPHERD UNIVERSITY</span>
+            <span class="utility-divider">|</span>
+            <span>EST. 1871 • GSLT EST. 1991</span>
+            <span class="utility-divider">|</span>
+            <span>MULTICULTURAL STUDENT AFFAIRS</span>
+        </div>
+        <span>SHEPHERDSTOWN, WEST VIRGINIA</span>
+    </div>
+
+    <!-- Main sticky navigation header -->
+    <header class="main-header">
+        <a href="../index.html" class="brand-container">
+            <div class="brand-crest">SU</div>
+            <div class="brand-text">
+                <h1>Global Student Leadership Team</h1>
+                <span>Shepherd University • Shepherdstown, WV</span>
+            </div>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main Navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="about.html">About & Shepherd</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="events.html">Events & Festivals</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="updates.html">Updates</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="members.html">Member Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Floating quick-action menu on the right -->
+    <aside class="floating-dock" aria-label="Quick Actions">
+        <button class="dock-btn dock-navy" onclick="toggleDrawer()">☰ MENU</button>
+        <button class="dock-btn dock-navy dock-hide-mobile" onclick="toggleDrawer(true)">🔍 SEARCH</button>
+        <a href="events.html" class="dock-btn dock-navy dock-hide-mobile">📅 FESTIVALS</a>
+        <a href="members.html" class="dock-btn dock-light dock-hide-mobile">🔐 PORTAL</a>
+        <a href="https://www.shepherd.edu/multicultural-student-affairs" target="_blank" class="dock-btn dock-light dock-hide-mobile">VISIT SHEPHERD</a>
+    </aside>
+
+    <!-- Slide-out navigation drawer with live search -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="side-drawer" id="side-drawer" aria-hidden="true">
+        <button class="drawer-close" onclick="toggleDrawer()">✕ CLOSE</button>
+        <h3 class="drawer-title">Navigation</h3>
+        <div class="drawer-search-box">
+            <input type="text" id="drawer-search-input" placeholder="Search pages, festivals...">
+        </div>
+        <ul class="drawer-links">
+            <li><a href="../index.html">🏛️ Home</a></li>
+            <li><a href="about.html">🎓 About & Shepherd University</a></li>
+            <li><a href="events.html">🌍 Global Festivals</a></li>
+            <li><a href="events.html#international-calendar">📅 International Calendar</a></li>
+            <li><a href="updates.html">📢 Updates</a></li>
+            <li><a href="members.html">🔐 Member Portal</a></li>
+            <li><a href="https://www.shepherd.edu" target="_blank">🔗 Official Shepherd.edu Website ↗</a></li>
+        </ul>
+    </div>
+
+
+    <main>
+        <div class="section-header slide-up" style="margin-top: 20px;">
+            <span class="section-eyebrow">Intercultural Celebrations</span>
+            <h2>Global Festivals & Campus Events</h2>
+            <p>Celebrating world traditions, cultural harmony, and campus leadership activities at Shepherd University.</p>
+        </div>
+
+        <!-- Global festivals slider (controlled by js/main.js) -->
+        <div class="carousel-wrapper slide-up" id="festivals-carousel">
+
+            <div class="carousel-slide active">
+                <div class="portrait-frame">
+                    <img src="https://images.unsplash.com/photo-1514222134-b57cbb8ce073?auto=format&fit=crop&w=800&q=80" alt="Golden Temple Amritsar during Gurpurab" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Gurpurab</h4>
+                        <span>Sikh Tradition • Global</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Celebrating the birth anniversaries of the Sikh Gurus, including Sri Guru Nanak Dev Ji and Sri Guru Gobind Singh Ji. Observed through kirtan, reflection, and Langar—the free community kitchen serving all people as equals.</p>
+                    <span class="quote-meta">— Core Values: Seva (Selfless Service), Equality & Shared Humanity</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide spotlight-reverse">
+                <div class="portrait-frame">
+                    <img src="../images/diwali.jpg" alt="Diwali clay oil lamps and rangoli" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Diwali, Bandi Chhor Divas & Tihar</h4>
+                        <span>South Asia & Global Diaspora</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>The Festival of Lights celebrated across Hinduism, Sikhism, Jainism, and Buddhism in India, Nepal, and worldwide. Clay lamps (diyas) and rangoli celebrate the triumph of light over darkness and knowledge over ignorance.</p>
+                    <span class="quote-meta">— Core Values: Light, Wisdom & Community Renewal</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="portrait-frame">
+                    <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=80" alt="Mosque illuminated for Eid" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Eid al-Fitr & Eid al-Adha</h4>
+                        <span>Islamic Tradition • Worldwide</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Worldwide celebrations of gratitude, charity (Zakat), and community fellowship marking the conclusion of Ramadan and the Hajj pilgrimage, uniting families and neighbors in peace.</p>
+                    <span class="quote-meta">— Core Values: Generosity, Empathy & Fellowship</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide spotlight-reverse">
+                <div class="portrait-frame">
+                    <img src="../images/lunar_new_year.jpg" alt="Red lanterns for Lunar New Year" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Lunar New Year</h4>
+                        <span>East & Southeast Asia</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Celebrated across China (Spring Festival), Vietnam (Tết), Korea (Seollal), and global communities with glowing lanterns, family reunions, and wishes for harmony in the new lunar year.</p>
+                    <span class="quote-meta">— Core Values: Family Unity, Respect & Prosperity</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="portrait-frame">
+                    <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80" alt="Winter holiday greenery and lights" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Christmas, Hanukkah & Kwanzaa</h4>
+                        <span>Global Winter Observances</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Winter celebrations of light, faith, and heritage—from lighting the Menorah across eight nights of Hanukkah to Christmas gatherings of peace and Kwanzaa reflections on community unity.</p>
+                    <span class="quote-meta">— Core Values: Peace, Hope & Giving</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide spotlight-reverse">
+                <div class="portrait-frame">
+                    <img src="../images/thanksgiving.jpg" alt="Autumn harvest table for Thanksgiving" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Thanksgiving</h4>
+                        <span>United States & Canada • Autumn Harvest</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>A cherished autumn holiday centered on gratitude, hospitality, and sharing meals with family, friends, and neighbors—reminding us to give back through food drives and community service.</p>
+                    <span class="quote-meta">— Core Values: Gratitude, Hospitality & Community</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="portrait-frame">
+                    <img src="../images/easter.jpg" alt="Spring basket with pastel Easter eggs" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Easter</h4>
+                        <span>Christian Tradition • Spring Renewal</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Celebrated around the world each spring as a joyful season of renewal, hope, and fellowship—bringing families and local communities together in reflection and celebration.</p>
+                    <span class="quote-meta">— Core Values: Renewal, Hope & Compassion</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide spotlight-reverse">
+                <div class="portrait-frame">
+                    <img src="../images/holi.jpg" alt="Colorful gulal powder for Holi" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Holi & Vaisakhi</h4>
+                        <span>South Asia • Spring & Harvest</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Vibrant spring celebrations marking the arrival of warmer days and the harvest season—from Holi's joyful festival of colors and forgiveness to Vaisakhi's celebration of community and renewal.</p>
+                    <span class="quote-meta">— Core Values: Joy, Forgiveness & Unity</span>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <div class="portrait-frame">
+                    <img src="../images/dia_de_los_muertos.jpg" alt="Marigolds and candles for Dia de los Muertos" class="portrait-img">
+                    <div class="portrait-caption-bar">
+                        <h4>Día de los Muertos & Nowruz</h4>
+                        <span>Latin America, Middle East & Central Asia</span>
+                    </div>
+                </div>
+                <div class="quote-box">
+                    <p>Honoring ancestral memory during Mexico's vibrant Día de los Muertos and celebrating the spring equinox and new beginnings during Nowruz across Persian and Central Asian cultures.</p>
+                    <span class="quote-meta">— Core Values: Heritage, Remembrance & Renewal</span>
+                </div>
+            </div>
+
+            <div class="carousel-controls">
+                <button class="carousel-btn" onclick="moveCarousel('festivals-carousel', -1)" aria-label="Previous Festival">&#10094;</button>
+                <div class="carousel-dots"></div>
+                <button class="carousel-btn" onclick="moveCarousel('festivals-carousel', 1)" aria-label="Next Festival">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- Campus events banner -->
+        <div class="campus-banner-card slide-up">
+            <div>
+                <h3>Upcoming Campus Events & Volunteering</h3>
+                <p>Join GSLT across Shepherd University to support Ram Closet, Ram Pantry, and weekly intercultural dialogues.</p>
+            </div>
+        </div>
+
+        <div class="glass-card slide-up">
+            <h3>Campus Volunteer Drive</h3>
+            <p><strong>Date:</strong> November 14, 2026 | <strong>Time:</strong> 10:00 AM | <strong>Location:</strong> Shepherd University Student Center</p>
+            <p>Join us in helping local campus organizations coordinate their weekend service activities.</p>
+        </div>
+
+        <div class="glass-card slide-up" style="border-left-color: var(--gold);">
+            <h3>Intercultural Dialogue Panel</h3>
+            <p><strong>Date:</strong> November 20, 2026 | <strong>Time:</strong> 4:00 PM | <strong>Location:</strong> Byrd Center Auditorium</p>
+            <p>Join the campus discussion on promoting cooperation, global awareness, and civility at Shepherd University.</p>
+        </div>
+
+        <!-- International Calendar section -->
+        <h2 id="international-calendar" style="font-family: Georgia, serif; color: var(--navy); border-bottom: 3px solid var(--gold); padding-bottom: 10px; margin-top: 50px;" class="slide-up">International Calendar</h2>
+        <p class="slide-up">Key international, cultural, and religious observances celebrated across our diverse student body throughout the year:</p>
+
+        <div class="festival-grid slide-up">
+            <div class="festival-card">
+                <span class="festival-date">October / November</span>
+                <h4>🪔 Diwali, Bandi Chhor Divas & Tihar</h4>
+                <p>Festival of Lights celebrated across India, Nepal, and the global South Asian diaspora.</p>
+            </div>
+            <div class="festival-card">
+                <span class="festival-date">November 1–2</span>
+                <h4>🌼 Día de los Muertos</h4>
+                <p>Mexican and Latin American celebration honoring family, ancestors, and cultural memory.</p>
+            </div>
+            <div class="festival-card">
+                <span class="festival-date">November</span>
+                <h4>🪯 Sri Guru Nanak Dev Ji Gurpurab & Thanksgiving</h4>
+                <p>Celebrating Sikh heritage, selfless service (Langar), and autumn gratitude across campus.</p>
+            </div>
+            <div class="festival-card">
+                <span class="festival-date">December / January</span>
+                <h4>🎄 Hanukkah, Christmas, Kwanzaa & Gurpurab</h4>
+                <p>Winter observances of light, faith, family unity, and Sri Guru Gobind Singh Ji Gurpurab.</p>
+            </div>
+            <div class="festival-card">
+                <span class="festival-date">January / February</span>
+                <h4>🏮 Lunar New Year & Vasant Panchami</h4>
+                <p>Celebrated across East Asia, Southeast Asia, and South Asia to welcome spring and wisdom.</p>
+            </div>
+            <div class="festival-card">
+                <span class="festival-date">March / April</span>
+                <h4>🐣 Easter, Holi, Vaisakhi, Eid al-Fitr & Nowruz</h4>
+                <p>Spring festivals of renewal, gratitude, harvest, color, and fellowship observed across continents.</p>
+            </div>
+        </div>
+
+        <!-- Embedded Google Calendar -->
+        <h3 style="font-family: Georgia, serif; color: var(--navy); margin-top: 40px;" class="slide-up">Interactive Schedule</h3>
+        <div class="glass-card slide-up" style="padding: 20px;">
+            <iframe src="https://calendar.google.com/calendar/embed?height=600&wkst=1&bgcolor=%23ffffff&ctz=America%2FNew_York&showTitle=0&src=ZW4udXNhI2hvbGlkYXlAZ3JvdXAudi5jYWxlbmRhci5nb29nbGUuY29t&color=%23002855"
+            style="border:none; border-radius: 4px;" width="100%" height="580" frameborder="0" scrolling="no"></iframe>
+        </div>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer>
+        <div class="footer-crest">Global Student Leadership Team • Shepherd University</div>
+        <p>301 N King St, Shepherdstown, WV 25443 | Multicultural Student Affairs</p>
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About & Shepherd</a> |
+            <a href="events.html">Events & Festivals</a> |
+            <a href="updates.html">Updates</a> |
+            <a href="members.html">Member Portal</a>
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 16px;">&copy; 2026 Global Student Leadership Team | Shepherd University</p>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>

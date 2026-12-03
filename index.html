@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>GSLT | Global Student Leadership Team - Shepherd University</title>
+</head>
+<body>
+    <!-- Top university info bar -->
+    <div class="utility-bar">
+        <div class="utility-brand">
+            <span>SHEPHERD UNIVERSITY</span>
+            <span class="utility-divider">|</span>
+            <span>EST. 1871 • GSLT EST. 1991</span>
+            <span class="utility-divider">|</span>
+            <span>MULTICULTURAL STUDENT AFFAIRS</span>
+        </div>
+        <span>SHEPHERDSTOWN, WEST VIRGINIA</span>
+    </div>
+
+    <!-- Main sticky navigation header -->
+    <header class="main-header">
+        <a href="index.html" class="brand-container">
+            <div class="brand-crest">SU</div>
+            <div class="brand-text">
+                <h1>Global Student Leadership Team</h1>
+                <span>Shepherd University • Shepherdstown, WV</span>
+            </div>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="pages/about.html">About & Shepherd</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="pages/events.html">Events & Festivals</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="pages/updates.html">Updates</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="pages/members.html">Member Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Floating quick-action menu on the right -->
+    <aside class="floating-dock" aria-label="Quick Actions">
+        <button class="dock-btn dock-navy" onclick="toggleDrawer()">☰ MENU</button>
+        <button class="dock-btn dock-navy dock-hide-mobile" onclick="toggleDrawer(true)">🔍 SEARCH</button>
+        <a href="pages/events.html" class="dock-btn dock-navy dock-hide-mobile">📅 FESTIVALS</a>
+        <a href="pages/members.html" class="dock-btn dock-light dock-hide-mobile">🔐 PORTAL</a>
+        <a href="https://www.shepherd.edu/multicultural-student-affairs" target="_blank" class="dock-btn dock-light dock-hide-mobile">VISIT SHEPHERD</a>
+    </aside>
+
+    <!-- Slide-out navigation drawer with live search -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="side-drawer" id="side-drawer" aria-hidden="true">
+        <button class="drawer-close" onclick="toggleDrawer()">✕ CLOSE</button>
+        <h3 class="drawer-title">Navigation</h3>
+        <div class="drawer-search-box">
+            <input type="text" id="drawer-search-input" placeholder="Search pages, festivals...">
+        </div>
+        <ul class="drawer-links">
+            <li><a href="index.html">🏛️ Home</a></li>
+            <li><a href="pages/about.html">🎓 About & Shepherd University</a></li>
+            <li><a href="pages/events.html">🌍 Global Festivals</a></li>
+            <li><a href="pages/events.html#international-calendar">📅 International Calendar</a></li>
+            <li><a href="pages/updates.html">📢 Updates</a></li>
+            <li><a href="pages/members.html">🔐 Member Portal</a></li>
+            <li><a href="https://www.shepherd.edu" target="_blank">🔗 Official Shepherd.edu Website ↗</a></li>
+        </ul>
+    </div>
+
+
+    <!-- Hero banner with Shepherd University aerial photo -->
+    <section class="hero fade-in">
+        <div class="hero-content">
+            <span class="hero-eyebrow">Shepherd University • Multicultural Student Affairs</span>
+            <h2>Empowering Student Voices Across the Globe</h2>
+            <p>Developing student leaders through intercultural dialogue, community service, and global citizenship in the heart of Shepherdstown, West Virginia.</p>
+            <div class="hero-buttons">
+                <a href="pages/about.html" class="btn-gold">Explore GSLT & Shepherd</a>
+                <a href="pages/events.html" class="btn-outline">Global Festivals & Calendar</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-header slide-up">
+        <span class="section-eyebrow">Wisdom Across Continents</span>
+        <h2>Global Voices of Leadership & Humanity</h2>
+        <p>Inspiring reflections from world leaders, thinkers, and humanitarians that guide our mission of civility, education, and selfless service.</p>
+    </div>
+
+    <!-- Auto-rotating quote carousel (controlled by js/main.js) -->
+    <div class="carousel-wrapper slide-up" id="quotes-carousel">
+
+        <div class="carousel-slide active">
+            <div class="portrait-frame">
+                <img src="images/abdul_kalam.jpg" alt="Dr. A.P.J. Abdul Kalam" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Dr. A.P.J. Abdul Kalam</h4>
+                    <span>India • European Parliament Address (2007)</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"Where there is righteousness in the heart, there is beauty in the character. When there is beauty in the character, there is harmony in the home. When there is harmony in the home, there is order in the nation. When there is order in the nation, there is peace in the world."</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide spotlight-reverse">
+            <div class="portrait-frame">
+                <img src="images/manmohan_singh.jpg" alt="Dr. Manmohan Singh" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Dr. Manmohan Singh</h4>
+                    <span>India • Economist, Scholar & Statesman</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"One of the most important lessons of life is that one should never stop learning. Knowledge tempered with humility and empathy is the greatest instrument of human progress, empowering youth to build a more compassionate society."</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="portrait-frame">
+                <img src="images/abraham_lincoln.jpg" alt="Abraham Lincoln" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Abraham Lincoln</h4>
+                    <span>United States • 16th President</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"Character is like a tree and reputation like a shadow. The shadow is what we think of it; the tree is the real thing. Leave nothing for tomorrow which can be done today."</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide spotlight-reverse">
+            <div class="portrait-frame">
+                <img src="images/nelson_mandela.jpg" alt="Nelson Mandela" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Nelson Mandela</h4>
+                    <span>South Africa • Nobel Peace Laureate</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"Education is the most powerful weapon which you can use to change the world. What counts in life is not the mere fact that we have lived; it is what difference we have made to the lives of others."</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="portrait-frame">
+                <img src="images/mahatma_gandhi.jpg" alt="Mahatma Gandhi" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Mahatma Gandhi</h4>
+                    <span>India • Philosophy of Nonviolence & Seva</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"The best way to find yourself is to lose yourself in the service of others. In a gentle way, you can shake the world."</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide spotlight-reverse">
+            <div class="portrait-frame">
+                <img src="images/khalil_gibran.jpg" alt="Khalil Gibran" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Khalil Gibran</h4>
+                    <span>Lebanon • Poet, Philosopher & Artist</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"You give but little when you give of your possessions. It is when you give of yourself that you truly give. Generosity is giving more than you can, and pride is taking less than you need."</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="portrait-frame">
+                <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=700&q=80" alt="London and European Scholarship" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Sir Isaac Newton & Marie Curie</h4>
+                    <span>England & Europe • Scientific Inquiry</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"If I have seen further, it is by standing on the shoulders of Giants." — Sir Isaac Newton<br><br>"Nothing in life is to be feared, it is only to be understood. Now is the time to understand more, so that we may fear less." — Marie Curie</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide spotlight-reverse">
+            <div class="portrait-frame">
+                <img src="https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=700&q=80" alt="Great Wall of China" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Lao Tzu & Thich Nhat Hanh</h4>
+                    <span>China & Southeast Asia • Mindful Leadership</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"A leader is best when people barely know he exists; when his work is done, his aim fulfilled, they will say: 'We did it ourselves.'" — Lao Tzu<br><br>"Deep listening is the kind of listening that can help relieve the suffering of another person." — Thich Nhat Hanh</p>
+            </div>
+        </div>
+
+        <div class="carousel-slide">
+            <div class="portrait-frame">
+                <img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=700&q=80" alt="Global Continents" class="portrait-img">
+                <div class="portrait-caption-bar">
+                    <h4>Freire, Māori Wisdom & Tolstoy</h4>
+                    <span>South America • Oceania • Russia</span>
+                </div>
+            </div>
+            <div class="quote-box">
+                <p>"Education changes people. People change the world." — Paulo Freire (Brazil)<br>"What is the most important thing in the world? He tangata — It is the people." — Māori Proverb (Oceania)<br>"The sole meaning of life is to serve humanity." — Leo Tolstoy (Russia)</p>
+            </div>
+        </div>
+
+        <!-- Prev/Next buttons and dots generated by main.js -->
+        <div class="carousel-controls">
+            <button class="carousel-btn" onclick="moveCarousel('quotes-carousel', -1)" aria-label="Previous Quote">&#10094;</button>
+            <div class="carousel-dots"></div>
+            <button class="carousel-btn" onclick="moveCarousel('quotes-carousel', 1)" aria-label="Next Quote">&#10095;</button>
+        </div>
+    </div>
+
+    <!-- Shepherd University campus spotlight -->
+    <div class="section-header slide-up">
+        <span class="section-eyebrow">Campus Community</span>
+        <h2>Life & Leadership at Shepherd University</h2>
+    </div>
+
+    <section class="spotlight-container slide-up">
+        <div class="portrait-frame" style="box-shadow: -16px 16px 0 var(--navy);">
+            <img src="images/shepherd_mcmurran.jpg" alt="McMurran Hall at Shepherd University" class="portrait-img">
+            <div class="portrait-caption-bar">
+                <h4>Shepherd University</h4>
+                <span>McMurran Hall • Shepherdstown, WV</span>
+            </div>
+        </div>
+        <div class="quote-box" style="border-left-color: var(--gold);">
+            <p>"The Shepherd University community is deeply engaged and welcoming. Through GSLT weekly presentations, restorative circles, and campus-wide service, we build lifelong bonds across every culture."</p>
+            <span class="quote-meta">— Global Student Leadership Team Member Experience</span>
+        </div>
+    </section>
+
+    <!-- Shared site footer -->
+    <footer>
+        <div class="footer-crest">Global Student Leadership Team • Shepherd University</div>
+        <p>301 N King St, Shepherdstown, WV 25443 | Multicultural Student Affairs</p>
+        <p>
+            <a href="index.html">Home</a> |
+            <a href="pages/about.html">About & Shepherd</a> |
+            <a href="pages/events.html">Events & Festivals</a> |
+            <a href="pages/updates.html">Updates</a> |
+            <a href="pages/members.html">Member Portal</a>
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 16px;">&copy; 2026 Global Student Leadership Team | Shepherd University</p>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

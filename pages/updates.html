@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>GSLT | Updates</title>
+</head>
+<body>
+    <!-- Top university info bar -->
+    <div class="utility-bar">
+        <div class="utility-brand">
+            <span>SHEPHERD UNIVERSITY</span>
+            <span class="utility-divider">|</span>
+            <span>EST. 1871 • GSLT EST. 1991</span>
+            <span class="utility-divider">|</span>
+            <span>MULTICULTURAL STUDENT AFFAIRS</span>
+        </div>
+        <span>SHEPHERDSTOWN, WEST VIRGINIA</span>
+    </div>
+
+    <!-- Main sticky navigation header -->
+    <header class="main-header">
+        <a href="../index.html" class="brand-container">
+            <div class="brand-crest">SU</div>
+            <div class="brand-text">
+                <h1>Global Student Leadership Team</h1>
+                <span>Shepherd University • Shepherdstown, WV</span>
+            </div>
+        </a>
+
+        <nav class="primary-nav" aria-label="Main Navigation">
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="about.html">About & Shepherd</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="events.html">Events & Festivals</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="updates.html">Updates</a></li>
+                <li class="nav-divider">/</li>
+                <li><a href="members.html">Member Portal</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Floating quick-action menu on the right -->
+    <aside class="floating-dock" aria-label="Quick Actions">
+        <button class="dock-btn dock-navy" onclick="toggleDrawer()">☰ MENU</button>
+        <button class="dock-btn dock-navy dock-hide-mobile" onclick="toggleDrawer(true)">🔍 SEARCH</button>
+        <a href="events.html" class="dock-btn dock-navy dock-hide-mobile">📅 FESTIVALS</a>
+        <a href="members.html" class="dock-btn dock-light dock-hide-mobile">🔐 PORTAL</a>
+        <a href="https://www.shepherd.edu/multicultural-student-affairs" target="_blank" class="dock-btn dock-light dock-hide-mobile">VISIT SHEPHERD</a>
+    </aside>
+
+    <!-- Slide-out navigation drawer with live search -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="side-drawer" id="side-drawer" aria-hidden="true">
+        <button class="drawer-close" onclick="toggleDrawer()">✕ CLOSE</button>
+        <h3 class="drawer-title">Navigation</h3>
+        <div class="drawer-search-box">
+            <input type="text" id="drawer-search-input" placeholder="Search pages, festivals...">
+        </div>
+        <ul class="drawer-links">
+            <li><a href="../index.html">🏛️ Home</a></li>
+            <li><a href="about.html">🎓 About & Shepherd University</a></li>
+            <li><a href="events.html">🌍 Global Festivals</a></li>
+            <li><a href="events.html#international-calendar">📅 International Calendar</a></li>
+            <li><a href="updates.html">📢 Updates</a></li>
+            <li><a href="members.html">🔐 Member Portal</a></li>
+            <li><a href="https://www.shepherd.edu" target="_blank">🔗 Official Shepherd.edu Website ↗</a></li>
+        </ul>
+    </div>
+
+
+    <main>
+        <div class="section-header slide-up" style="margin-top: 20px;">
+            <span class="section-eyebrow">Announcements</span>
+            <h2>Latest Updates</h2>
+            <p>Stay informed with recent Global Student Leadership Team news and campus reminders.</p>
+        </div>
+
+        <div class="glass-card slide-up">
+            <h3>Weekly Team Meetings</h3>
+            <p>GSLT meets on <strong>Monday evenings</strong> throughout the semester to plan intercultural programs, share student presentations, and coordinate campus volunteer efforts.</p>
+        </div>
+
+        <div class="glass-card slide-up" style="border-left-color: var(--gold);">
+            <h3>Campus Volunteering: Ram Closet & Ram Pantry</h3>
+            <p>Members are actively supporting Ram Closet and Ram Pantry shifts across campus this semester. Current members can check open shift times and log service hours inside the <a href="members.html" style="color: var(--navy); font-weight: 700;">Member Portal</a>.</p>
+        </div>
+
+        <div class="glass-card slide-up">
+            <h3>Global Festivals & Cultural Events</h3>
+            <p>Explore our updated <a href="events.html#international-calendar" style="color: var(--navy); font-weight: 700;">International Calendar</a> to learn about cultural and interfaith celebrations observed by students across Shepherd University.</p>
+        </div>
+    </main>
+
+    <!-- Shared site footer -->
+    <footer>
+        <div class="footer-crest">Global Student Leadership Team • Shepherd University</div>
+        <p>301 N King St, Shepherdstown, WV 25443 | Multicultural Student Affairs</p>
+        <p>
+            <a href="../index.html">Home</a> |
+            <a href="about.html">About & Shepherd</a> |
+            <a href="events.html">Events & Festivals</a> |
+            <a href="updates.html">Updates</a> |
+            <a href="members.html">Member Portal</a>
+        </p>
+        <p style="font-size: 0.85rem; margin-top: 16px;">&copy; 2026 Global Student Leadership Team | Shepherd University</p>
+    </footer>
+    <script src="../js/main.js"></script>
+</body>
+</html>
